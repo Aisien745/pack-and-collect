@@ -25,7 +25,11 @@ import {
   TIME_WINDOWS,
   findZoneByPostcode,
 } from "../lib/zones";
-import { PackCollectLogo } from "./BrandIllustrations";
+import {
+  BenefitIllustration,
+  PackCollectLogo,
+  StepIllustration,
+} from "./BrandIllustrations";
 
 const KIT_DISPLAY_ORDER: PackageSlug[] = [
   "bedroom",
@@ -40,45 +44,27 @@ const KIT_THEME: Record<
     badgeNumber: string;
     buttonBg: string;
     buttonLabel: string;
-    photoUrl: string;
-    photoAlt: string;
   }
 > = {
   bedroom: {
     badgeNumber: "01",
     buttonBg: "bg-[#ffe28a] hover:bg-[#f7d674]",
     buttonLabel: "Rent Bedroom Kit",
-    photoUrl:
-      "https://tryjuice.ai/api/photos/1447dc7f-ed3f-40b2-b6ca-bc2df9cabd48/8.jpg",
-    photoAlt:
-      "Fresh white bedding, a pale yellow cushion, and a bedside table lamp beside a bright window",
   },
   kitchen: {
     badgeNumber: "02",
     buttonBg: "bg-[#ffa896] hover:bg-[#f69884]",
     buttonLabel: "Rent Kitchen Kit",
-    photoUrl:
-      "https://tryjuice.ai/api/photos/1447dc7f-ed3f-40b2-b6ca-bc2df9cabd48/9.jpg",
-    photoAlt:
-      "Overhead view of plates, bowls, mugs, and stainless pots on a warm wooden table",
   },
   bathroom: {
     badgeNumber: "03",
     buttonBg: "bg-[#a0e5f5] hover:bg-[#8cd9eb]",
     buttonLabel: "Rent Bathroom Kit",
-    photoUrl:
-      "https://tryjuice.ai/api/photos/1447dc7f-ed3f-40b2-b6ca-bc2df9cabd48/10.jpg",
-    photoAlt:
-      "Folded white and sage towels stacked on a bright vanity with a small potted plant",
   },
   cleaning: {
     badgeNumber: "04",
     buttonBg: "bg-[#d2b8f5] hover:bg-[#c4a6ee]",
     buttonLabel: "Rent Cleaning Kit",
-    photoUrl:
-      "https://tryjuice.ai/api/photos/1447dc7f-ed3f-40b2-b6ca-bc2df9cabd48/11.jpg",
-    photoAlt:
-      "White cleaning bucket, spray bottles, and microfiber cloths against a pale mint wall",
   },
 };
 
@@ -127,7 +113,6 @@ export default function Storefront() {
     useState<PackageSlug | null>(null);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
-  // Delivery scheduling state inside drawer
   const [deliveryMethod, setDeliveryMethod] = useState<
     "doorstep" | "campus_hub"
   >("doorstep");
@@ -141,10 +126,9 @@ export default function Storefront() {
   );
 
   const togglePackage = (slug: PackageSlug) => {
-    setSelected((prev) => {
-      const exists = prev.includes(slug);
-      return exists ? prev.filter((s) => s !== slug) : [...prev, slug];
-    });
+    setSelected((prev) =>
+      prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug]
+    );
   };
 
   const toggleAddon = (slug: AddonSlug) => {
@@ -176,9 +160,16 @@ export default function Storefront() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#141412] antialiased selection:bg-[#1f7a5c] selection:text-white">
+    <div
+      style={{
+        backgroundColor: "#ffffff",
+        color: "#141412",
+        minHeight: "100vh",
+      }}
+      className="min-h-screen bg-white text-[#141412] antialiased"
+    >
       {/* 1. TOP NAVIGATION */}
-      <header className="sticky top-0 z-30 border-b border-[#e5e5e1]/80 bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-[#e5e5e1] bg-white/95 backdrop-blur-sm">
         <div className="mx-auto flex min-h-[72px] max-w-[1360px] items-center justify-between gap-6 px-5 sm:px-8">
           <a
             href="#"
@@ -186,7 +177,7 @@ export default function Storefront() {
             aria-label="Pack & Collect home"
           >
             <PackCollectLogo className="h-7 w-7" />
-            <span className="text-[19px] font-bold tracking-[-0.4px] text-[#141412]">
+            <span className="text-[19px] font-bold tracking-tight text-[#141412]">
               Pack &amp; Collect
             </span>
           </a>
@@ -248,7 +239,7 @@ export default function Storefront() {
                   setCartOpen(true);
                 }
               }}
-              className="group inline-flex h-11 items-center gap-2.5 rounded-full bg-[#141412] px-5 text-[13.5px] font-semibold text-white transition-all hover:bg-[#175b45] active:scale-[0.98]"
+              className="group inline-flex h-11 items-center gap-2.5 rounded-full bg-[#141412] px-5 text-[13.5px] font-semibold text-white transition-all hover:bg-[#175b45]"
             >
               <span>
                 {selected.length > 0
@@ -267,7 +258,7 @@ export default function Storefront() {
           <div className="mx-auto max-w-[1156px] px-5 sm:px-6 xl:px-0">
             <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,520px)_1fr]">
               <div>
-                <h1 className="text-[40px] leading-[1.08] font-semibold tracking-[-1.5px] text-[#141412] sm:text-[56px] lg:text-[62px] lg:tracking-[-1.9px]">
+                <h1 className="text-[40px] leading-[1.08] font-semibold tracking-tight text-[#141412] sm:text-[56px] lg:text-[60px]">
                   Move Into Brussels Ready—Rent Your Student Essentials, Return
                   When You Leave.
                 </h1>
@@ -280,26 +271,25 @@ export default function Storefront() {
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
                   <a
                     href="#pricing"
-                    className="group inline-flex h-11 items-center gap-2.5 rounded-full bg-[#141412] px-6 text-[13.5px] font-semibold text-white transition-all hover:bg-[#175b45] active:scale-[0.98]"
+                    className="group inline-flex h-11 items-center gap-2.5 rounded-full bg-[#141412] px-6 text-[13.5px] font-semibold text-white transition-all hover:bg-[#175b45]"
                   >
                     <span>Build Your Starter Kit</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </a>
                   <a
                     href="#how-it-works"
-                    className="inline-flex h-11 items-center justify-center rounded-full border border-[#141412] px-6 text-[13.5px] font-semibold text-[#141412] transition hover:bg-[#f5f5f3] active:scale-[0.98]"
+                    className="inline-flex h-11 items-center justify-center rounded-full border border-[#141412] px-6 text-[13.5px] font-semibold text-[#141412] transition hover:bg-[#f5f5f3]"
                   >
                     How It Works
                   </a>
                 </div>
               </div>
 
-              {/* Hero Photo + Floating Bedroom Kit Card */}
               <div className="relative w-full max-w-[616px] lg:justify-self-end">
-                <div className="h-[400px] w-full overflow-hidden rounded-[26px] bg-[#f5f5f3] sm:h-[540px]">
+                <div className="h-[400px] w-full overflow-hidden rounded-[26px] bg-[#f5f5f3] sm:h-[520px]">
                   <img
-                    src="https://tryjuice.ai/api/photos/1447dc7f-ed3f-40b2-b6ca-bc2df9cabd48/0.jpg"
-                    alt="Student unpacking cream linens and a soft yellow blanket from a mint-green reusable delivery crate in a sunlit Brussels room"
+                    src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=80"
+                    alt="Bright Brussels student bedroom ready for move-in"
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -311,7 +301,7 @@ export default function Storefront() {
                     setCartOpen(true);
                   }}
                   aria-label="Quick-add Bedroom Kit at €79 per semester"
-                  className="absolute bottom-4 left-4 right-4 flex h-24 items-center justify-between gap-3 rounded-[20px] bg-[#f5f5f3]/95 px-4 py-3.5 text-left shadow-[0_18px_40px_rgba(20,20,18,0.10),0_2px_8px_rgba(20,20,18,0.05)] backdrop-blur-sm transition hover:-translate-y-0.5 sm:right-auto sm:bottom-10 sm:-left-8 sm:w-[296px]"
+                  className="absolute bottom-4 left-4 right-4 flex h-24 items-center justify-between gap-3 rounded-[20px] bg-[#f5f5f3]/95 px-4 py-3.5 text-left shadow-lg backdrop-blur-sm transition hover:-translate-y-0.5 sm:right-auto sm:bottom-10 sm:-left-8 sm:w-[296px]"
                 >
                   <div className="flex items-center gap-3.5">
                     <PackCollectLogo className="h-9 w-9 shrink-0" />
@@ -342,10 +332,10 @@ export default function Storefront() {
         <section className="py-20 sm:py-24">
           <div className="mx-auto max-w-[1156px] px-5 sm:px-6 xl:px-0">
             <div className="text-center">
-              <h2 className="text-[32px] leading-[1.14] font-semibold tracking-[-1px] text-[#141412] sm:text-[46px] sm:tracking-[-1.2px]">
+              <h2 className="text-[32px] leading-[1.14] font-semibold tracking-tight text-[#141412] sm:text-[46px]">
                 Why choose Pack &amp; Collect?
               </h2>
-              <p className="mx-auto mt-4 max-w-[820px] text-[24px] leading-[1.3] font-semibold tracking-[-0.6px] text-[#141412] sm:text-[36px] sm:tracking-[-0.8px]">
+              <p className="mx-auto mt-4 max-w-[820px] text-[24px] leading-[1.3] font-semibold tracking-tight text-[#141412] sm:text-[36px]">
                 Everything you need from day one for €189/semester with the
                 Complete Bundle—zero IKEA trips or heavy carrying.
               </p>
@@ -353,11 +343,7 @@ export default function Storefront() {
 
             <div className="mt-16 grid gap-10 md:grid-cols-3 md:gap-14">
               <article>
-                <img
-                  src="https://tryjuice.ai/api/photos/1447dc7f-ed3f-40b2-b6ca-bc2df9cabd48/1.webp"
-                  alt="Editorial illustration of a checkout badge with green checkmark"
-                  className="h-[108px] w-[126px] object-contain"
-                />
+                <BenefitIllustration variant="savings" />
                 <h3 className="mt-5 text-[18px] font-semibold text-[#141412]">
                   Save Money &amp; Time
                 </h3>
@@ -368,11 +354,7 @@ export default function Storefront() {
               </article>
 
               <article>
-                <img
-                  src="https://tryjuice.ai/api/photos/1447dc7f-ed3f-40b2-b6ca-bc2df9cabd48/2.jpg"
-                  alt="Editorial illustration of a student carrying stacked starter boxes"
-                  className="h-[108px] w-[126px] object-contain"
-                />
+                <BenefitIllustration variant="delivery" />
                 <h3 className="mt-5 text-[18px] font-semibold text-[#141412]">
                   Doorstep Delivery &amp; Pickup
                 </h3>
@@ -383,11 +365,7 @@ export default function Storefront() {
               </article>
 
               <article>
-                <img
-                  src="https://tryjuice.ai/api/photos/1447dc7f-ed3f-40b2-b6ca-bc2df9cabd48/3.jpg"
-                  alt="Editorial illustration of circular recycling arrows around a reusable crate"
-                  className="h-[108px] w-[126px] object-contain"
-                />
+                <BenefitIllustration variant="circular" />
                 <h3 className="mt-5 text-[18px] font-semibold text-[#141412]">
                   100% Circular &amp; Zero Waste
                 </h3>
@@ -404,7 +382,7 @@ export default function Storefront() {
         <section id="how-it-works" className="py-16 sm:py-24">
           <div className="mx-auto max-w-[1156px] px-5 sm:px-6 xl:px-0">
             <div className="flex flex-wrap items-end justify-between gap-6">
-              <h2 className="text-[32px] leading-[1.14] font-semibold tracking-[-1px] text-[#141412] sm:text-[46px] sm:tracking-[-1.2px]">
+              <h2 className="text-[32px] leading-[1.14] font-semibold tracking-tight text-[#141412] sm:text-[46px]">
                 How it works?
               </h2>
               <a
@@ -421,72 +399,56 @@ export default function Storefront() {
                 <span className="inline-flex h-[42px] w-[42px] items-center justify-center rounded-full bg-[#f5f5f3] text-[19px] font-bold text-[#141412]">
                   01
                 </span>
-                <h3 className="mt-3.5 text-[21px] leading-[27px] font-semibold tracking-[-0.3px] text-[#141412]">
+                <h3 className="mt-3.5 text-[21px] leading-[27px] font-semibold text-[#141412]">
                   Choose Your Kits Online
                 </h3>
                 <p className="mt-3 text-[13.5px] leading-[20.5px] text-[#6b6c66]">
                   Select individual semester packages (4–6 months) or the
                   Complete Bundle before arriving in Brussels.
                 </p>
-                <img
-                  src="https://tryjuice.ai/api/photos/1447dc7f-ed3f-40b2-b6ca-bc2df9cabd48/4.jpg"
-                  alt="Hand holding a smartphone showing online kit booking"
-                  className="mt-6 h-[150px] w-[230px] object-contain"
-                />
+                <StepIllustration step={1} />
               </article>
 
               <article className="flex flex-col items-start">
                 <span className="inline-flex h-[42px] w-[42px] items-center justify-center rounded-full bg-[#ffe28a] text-[19px] font-bold text-[#141412]">
                   02
                 </span>
-                <h3 className="mt-3.5 text-[21px] leading-[27px] font-semibold tracking-[-0.3px] text-[#141412]">
+                <h3 className="mt-3.5 text-[21px] leading-[27px] font-semibold text-[#141412]">
                   Delivered to Your Door
                 </h3>
                 <p className="mt-3 text-[13.5px] leading-[20.5px] text-[#6b6c66]">
                   Enter your Brussels postcode for doorstep delivery or pick a
                   free campus hub pickup slot.
                 </p>
-                <img
-                  src="https://tryjuice.ai/api/photos/1447dc7f-ed3f-40b2-b6ca-bc2df9cabd48/5.jpg"
-                  alt="Delivery van with green parcel emblem"
-                  className="mt-6 h-[150px] w-[230px] object-contain"
-                />
+                <StepIllustration step={2} />
               </article>
 
               <article className="flex flex-col items-start">
                 <span className="inline-flex h-[42px] w-[42px] items-center justify-center rounded-full bg-[#bfe6c8] text-[19px] font-bold text-[#2f6b46]">
                   03
                 </span>
-                <h3 className="mt-3.5 text-[21px] leading-[27px] font-semibold tracking-[-0.3px] text-[#141412]">
+                <h3 className="mt-3.5 text-[21px] leading-[27px] font-semibold text-[#141412]">
                   Live Stress-Free
                 </h3>
                 <p className="mt-3 text-[13.5px] leading-[20.5px] text-[#6b6c66]">
                   Unpack clean, ready-to-use cookware, bedding, towels, and
                   cleaning supplies from day one.
                 </p>
-                <img
-                  src="https://tryjuice.ai/api/photos/1447dc7f-ed3f-40b2-b6ca-bc2df9cabd48/6.jpg"
-                  alt="Smiling student settling into a room with bedding and kitchenware"
-                  className="mt-6 h-[150px] w-[230px] object-contain"
-                />
+                <StepIllustration step={3} />
               </article>
 
               <article className="flex flex-col items-start">
                 <span className="inline-flex h-[42px] w-[42px] items-center justify-center rounded-full bg-[#1f7a5c] text-[19px] font-bold text-white">
                   04
                 </span>
-                <h3 className="mt-3.5 text-[21px] leading-[27px] font-semibold tracking-[-0.3px] text-[#141412]">
+                <h3 className="mt-3.5 text-[21px] leading-[27px] font-semibold text-[#141412]">
                   Easy Return &amp; Deposit Refund
                 </h3>
                 <p className="mt-3 text-[13.5px] leading-[20.5px] text-[#6b6c66]">
                   Schedule pickup before departure and get your refundable
                   deposit back within 48 hours of inspection.
                 </p>
-                <img
-                  src="https://tryjuice.ai/api/photos/1447dc7f-ed3f-40b2-b6ca-bc2df9cabd48/7.jpg"
-                  alt="Hands returning a starter crate beside a euro refund badge"
-                  className="mt-6 h-[150px] w-[230px] object-contain"
-                />
+                <StepIllustration step={4} />
               </article>
             </div>
           </div>
@@ -496,7 +458,7 @@ export default function Storefront() {
         <section id="pricing" className="pt-10 pb-24">
           <div className="mx-auto max-w-[1156px] px-5 sm:px-6 xl:px-0">
             <div className="text-center">
-              <h2 className="text-[32px] leading-[1.14] font-semibold tracking-[-1px] text-[#141412] sm:text-[46px] sm:tracking-[-1.2px]">
+              <h2 className="text-[32px] leading-[1.14] font-semibold tracking-tight text-[#141412] sm:text-[46px]">
                 Semester Rental Packages
               </h2>
               <p className="mt-3.5 text-[15px] leading-[23px] text-[#6b6c66]">
@@ -516,20 +478,19 @@ export default function Storefront() {
                 return (
                   <article
                     key={pkg.slug}
-                    className={`flex flex-col rounded-[16px] border bg-white p-5 shadow-[0_6px_24px_rgba(20,20,18,0.04)] transition-all ${
+                    className={`flex flex-col rounded-[16px] border bg-white p-5 shadow-sm transition-all ${
                       isSelected
                         ? "border-[#1f7a5c] ring-2 ring-[#1f7a5c]/20"
                         : "border-[#e5e5e1] hover:border-[#1f7a5c]"
                     }`}
                   >
-                    {/* Card Image + Number Badge */}
                     <div className="relative h-[138px] overflow-hidden rounded-[12px] bg-[#f5f5f3]">
                       <img
-                        src={theme.photoUrl}
-                        alt={theme.photoAlt}
-                        className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+                        src={pkg.imageUrl}
+                        alt={pkg.name}
+                        className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
                       />
-                      <span className="absolute top-2.5 left-2.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-white text-[12px] font-bold text-[#141412] shadow-xs">
+                      <span className="absolute top-2.5 left-2.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-white text-[12px] font-bold text-[#141412] shadow-sm">
                         {theme.badgeNumber}
                       </span>
                       {isSelected && (
@@ -543,9 +504,8 @@ export default function Storefront() {
                       {pkg.name.replace(" Package", " Kit")}
                     </h3>
 
-                    {/* Pricing */}
                     <div className="mt-3 flex flex-wrap items-baseline gap-1.5">
-                      <span className="text-[28px] leading-[32px] font-bold tracking-[-0.6px] text-[#141412]">
+                      <span className="text-[28px] leading-[32px] font-bold text-[#141412]">
                         €{pkg.rentalPriceEur}
                       </span>
                       <span className="text-[12px] text-[#969790]">
@@ -567,14 +527,13 @@ export default function Storefront() {
                       refundable deposit
                     </p>
 
-                    {/* Pastel Action Pill */}
                     <button
                       type="button"
                       onClick={() => togglePackage(pkg.slug)}
-                      className={`group mt-4 flex h-11 w-full items-center justify-between rounded-full px-4 text-[13px] font-semibold text-[#141412] transition active:scale-[0.98] ${
+                      className={`group mt-4 flex h-11 w-full items-center justify-between rounded-full px-4 text-[13px] font-semibold transition ${
                         isSelected
                           ? "bg-[#141412] text-white hover:bg-[#175b45]"
-                          : theme.buttonBg
+                          : `${theme.buttonBg} text-[#141412]`
                       }`}
                     >
                       <span>
@@ -587,7 +546,6 @@ export default function Storefront() {
                       )}
                     </button>
 
-                    {/* What's Inside */}
                     <div className="mt-5 flex items-center justify-between">
                       <span className="text-[13px] font-semibold text-[#141412]">
                         What&apos;s Inside
@@ -620,12 +578,7 @@ export default function Storefront() {
                       <div className="mt-2.5 space-y-2.5 text-[12px] leading-[18px] text-[#6b6c66]">
                         <ul className="space-y-1.5">
                           {pkg.items.map((item) => (
-                            <li
-                              key={item}
-                              className="relative pl-3.5 before:absolute before:top-[7px] before:left-0 before:h-1.5 before:w-1.5 before:rounded-full before:bg-[#d3d4cd]"
-                            >
-                              {item}
-                            </li>
+                            <li key={item}>• {item}</li>
                           ))}
                         </ul>
                         {pkg.consumableItems && (
@@ -635,12 +588,7 @@ export default function Storefront() {
                             </div>
                             <ul className="mt-1 space-y-1">
                               {pkg.consumableItems.map((item) => (
-                                <li
-                                  key={item}
-                                  className="relative pl-3.5 before:absolute before:top-[7px] before:left-0 before:h-1.5 before:w-1.5 before:rounded-full before:bg-[#1f7a5c]"
-                                >
-                                  {item}
-                                </li>
+                                <li key={item}>• {item}</li>
                               ))}
                             </ul>
                           </div>
@@ -666,10 +614,10 @@ export default function Storefront() {
             >
               <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
                 <div className="max-w-[560px]">
-                  <span className="inline-block rounded-full bg-white/80 px-3 py-1 text-[11.5px] font-semibold text-[#141412]">
+                  <span className="inline-block rounded-full bg-white/85 px-3 py-1 text-[11.5px] font-semibold text-[#141412]">
                     Save €26 on rental + €35 lower deposit
                   </span>
-                  <h2 className="mt-3.5 text-[30px] leading-[1.15] font-semibold tracking-[-0.8px] text-[#141412] sm:text-[38px]">
+                  <h2 className="mt-3.5 text-[30px] leading-[1.15] font-semibold tracking-tight text-[#141412] sm:text-[38px]">
                     Complete 4-Kit Student Bundle
                   </h2>
                   <p className="mt-3.5 text-[14.5px] leading-[22px] text-[#141412]/90">
@@ -682,7 +630,7 @@ export default function Storefront() {
                     <button
                       type="button"
                       onClick={selectCompleteBundle}
-                      className="group inline-flex h-11 items-center gap-2.5 rounded-full bg-[#141412] px-6 text-[13.5px] font-semibold text-white transition-all hover:bg-[#175b45] active:scale-[0.98]"
+                      className="group inline-flex h-11 items-center gap-2.5 rounded-full bg-[#141412] px-6 text-[13.5px] font-semibold text-white transition-all hover:bg-[#175b45]"
                     >
                       <span>Select Complete Bundle</span>
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -690,13 +638,12 @@ export default function Storefront() {
                   </div>
                 </div>
 
-                {/* Bundle Price Summary Card */}
-                <div className="shrink-0 rounded-[22px] bg-white/90 p-6 shadow-sm backdrop-blur-xs lg:w-[290px]">
+                <div className="shrink-0 rounded-[22px] bg-white/95 p-6 shadow-sm lg:w-[290px]">
                   <div className="text-[12px] font-semibold tracking-wide text-[#6b6c66] uppercase">
                     All 4 Kits Included
                   </div>
                   <div className="mt-2 flex items-baseline gap-2">
-                    <span className="text-[36px] font-bold tracking-[-1px] text-[#141412]">
+                    <span className="text-[36px] font-bold text-[#141412]">
                       €189
                     </span>
                     <span className="text-[14px] text-[#969790] line-through">
@@ -724,7 +671,7 @@ export default function Storefront() {
           <div className="mx-auto max-w-[1156px] px-5 sm:px-6 xl:px-0">
             <div className="grid items-center gap-10 rounded-[28px] bg-[#faf9f7] px-6 py-10 sm:px-12 sm:py-14 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
               <div>
-                <h2 className="text-[32px] leading-[1.14] font-semibold tracking-[-1px] text-[#141412] sm:text-[44px] sm:tracking-[-1.2px]">
+                <h2 className="text-[32px] leading-[1.14] font-semibold tracking-tight text-[#141412] sm:text-[44px]">
                   Circular Quality &amp; Campus Trust
                 </h2>
                 <p className="mt-4 text-[14.5px] leading-[23px] text-[#6b6c66]">
@@ -755,55 +702,34 @@ export default function Storefront() {
               </div>
 
               <div className="divide-y divide-[#e5e5e1]">
-                <div className="flex items-center gap-4 pb-5">
-                  <img
-                    src="https://tryjuice.ai/api/photos/1447dc7f-ed3f-40b2-b6ca-bc2df9cabd48/13.webp"
-                    alt="Delivery crate with green recycling emblem"
-                    className="h-[88px] w-[104px] shrink-0 object-contain"
-                  />
-                  <div>
-                    <h3 className="text-[15px] font-semibold text-[#141412]">
-                      Doorstep &amp; Campus Logistics
-                    </h3>
-                    <p className="mt-1 text-[13px] leading-[19.5px] text-[#6b6c66]">
-                      Scheduled arrivals across all Brussels communes or free
-                      pickup at VUB, ULB, and EPHEC hubs.
-                    </p>
-                  </div>
+                <div className="pb-5">
+                  <h3 className="text-[15px] font-semibold text-[#141412]">
+                    Doorstep &amp; Campus Logistics
+                  </h3>
+                  <p className="mt-1 text-[13px] leading-[19.5px] text-[#6b6c66]">
+                    Scheduled arrivals across all Brussels communes or free
+                    pickup at VUB, ULB, and EPHEC hubs.
+                  </p>
                 </div>
 
-                <div className="flex items-center gap-4 py-5">
-                  <img
-                    src="https://tryjuice.ai/api/photos/1447dc7f-ed3f-40b2-b6ca-bc2df9cabd48/14.webp"
-                    alt="Washing drum with suds and hygiene checkmark"
-                    className="h-[88px] w-[104px] shrink-0 object-contain"
-                  />
-                  <div>
-                    <h3 className="text-[15px] font-semibold text-[#141412]">
-                      Hygiene Certified
-                    </h3>
-                    <p className="mt-1 text-[13px] leading-[19.5px] text-[#6b6c66]">
-                      Laundered at 60°C+ with eco-certified detergents and
-                      sealed before every semester.
-                    </p>
-                  </div>
+                <div className="py-5">
+                  <h3 className="text-[15px] font-semibold text-[#141412]">
+                    Hygiene Certified (60°C+)
+                  </h3>
+                  <p className="mt-1 text-[13px] leading-[19.5px] text-[#6b6c66]">
+                    Laundered at 60°C+ with eco-certified detergents and sealed
+                    before every semester.
+                  </p>
                 </div>
 
-                <div className="flex items-center gap-4 pt-5">
-                  <img
-                    src="https://tryjuice.ai/api/photos/1447dc7f-ed3f-40b2-b6ca-bc2df9cabd48/15.webp"
-                    alt="Smartphone displaying a green QR pass"
-                    className="h-[88px] w-[104px] shrink-0 object-contain"
-                  />
-                  <div>
-                    <h3 className="text-[15px] font-semibold text-[#141412]">
-                      Secure Deposits
-                    </h3>
-                    <p className="mt-1 text-[13px] leading-[19.5px] text-[#6b6c66]">
-                      Transparent refundable protection returned within 48 hours
-                      of QR crate return inspection.
-                    </p>
-                  </div>
+                <div className="pt-5">
+                  <h3 className="text-[15px] font-semibold text-[#141412]">
+                    Secure Refundable Deposits
+                  </h3>
+                  <p className="mt-1 text-[13px] leading-[19.5px] text-[#6b6c66]">
+                    Transparent refundable protection returned within 48 hours
+                    of QR crate return inspection.
+                  </p>
                 </div>
               </div>
             </div>
@@ -816,7 +742,7 @@ export default function Storefront() {
             <div className="grid items-start gap-10 rounded-[28px] bg-[#f5f5f3] px-6 py-10 sm:px-12 sm:py-14 lg:grid-cols-[minmax(0,360px)_1fr] lg:gap-14">
               <div>
                 <PackCollectLogo className="h-[64px] w-[64px]" />
-                <h2 className="mt-7 text-[32px] leading-[1.16] font-semibold tracking-[-0.8px] text-[#1f7a5c] sm:text-[36px]">
+                <h2 className="mt-7 text-[32px] leading-[1.16] font-semibold tracking-tight text-[#1f7a5c] sm:text-[36px]">
                   Frequently Asked Questions
                 </h2>
                 <div className="mt-6 flex flex-wrap gap-3.5">
@@ -849,7 +775,7 @@ export default function Storefront() {
                         type="button"
                         aria-expanded={isOpen}
                         onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                        className="flex w-full items-center justify-between gap-4 rounded-[10px] px-3 py-5 text-left text-[14px] leading-[22px] font-medium text-[#3b3c38] transition hover:bg-[#e5e5e1]/70"
+                        className="flex w-full items-center justify-between gap-4 rounded-[10px] px-3 py-5 text-left text-[14px] leading-[22px] font-medium text-[#3b3c38] transition hover:bg-[#e5e5e1]"
                       >
                         <span>{item.question}</span>
                         <Plus
@@ -876,12 +802,12 @@ export default function Storefront() {
           <div className="mx-auto max-w-[1156px] px-5 sm:px-6 xl:px-0">
             <div className="grid items-center gap-12 pb-20 lg:grid-cols-[minmax(0,440px)_1fr] lg:gap-16">
               <div>
-                <h2 className="text-[34px] leading-[1.14] font-semibold tracking-[-1px] text-white sm:text-[44px]">
+                <h2 className="text-[34px] leading-[1.14] font-semibold tracking-tight text-white sm:text-[44px]">
                   Start Your Circular
                   <br />
                   Brussels Move-In
                 </h2>
-                <p className="mt-4.5 text-[14.5px] leading-[22.5px] text-white/80">
+                <p className="mt-4 text-[14.5px] leading-[22.5px] text-white/85">
                   Build your semester kit in minutes and focus on settling into
                   campus life instead of hauling heavy boxes across Brussels.
                 </p>
@@ -903,10 +829,10 @@ export default function Storefront() {
                 </div>
               </div>
 
-              <div className="h-[340px] w-full overflow-hidden rounded-[20px] bg-white/10 sm:h-[460px]">
+              <div className="h-[340px] w-full overflow-hidden rounded-[20px] bg-white/10 sm:h-[440px]">
                 <img
-                  src="https://tryjuice.ai/api/photos/1447dc7f-ed3f-40b2-b6ca-bc2df9cabd48/12.jpg"
-                  alt="Smiling student lifting a mint delivery box among stacked starter kits"
+                  src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=80"
+                  alt="Prepared student kitchenware and home essentials"
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -926,8 +852,7 @@ export default function Storefront() {
                     Circular student essentials for Brussels.
                   </p>
                   <p className="mt-6 text-[12.5px] text-[#969790]">
-                    © {new Date().getFullYear()} Pack &amp; Collect Brussels. All
-                    rights reserved.
+                    © 2026 Pack &amp; Collect Brussels. All rights reserved.
                   </p>
                 </div>
 
@@ -983,7 +908,7 @@ export default function Storefront() {
       {/* 10. SLIDE-OVER KIT BUILDER & BRUSSELS DELIVERY DRAWER */}
       {cartOpen && (
         <div
-          className="fixed inset-0 z-50 flex justify-end bg-[#141412]/45 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex justify-end bg-[#141412]/45 backdrop-blur-sm"
           onClick={(e) => {
             if (e.target === e.currentTarget) setCartOpen(false);
           }}
@@ -1030,7 +955,6 @@ export default function Storefront() {
                 </div>
               ) : (
                 <>
-                  {/* Selected Kits */}
                   <div className="space-y-2.5">
                     {orderedPackages
                       .filter((p) => selected.includes(p.slug))
@@ -1062,14 +986,13 @@ export default function Storefront() {
                       <button
                         type="button"
                         onClick={selectCompleteBundle}
-                        className="w-full rounded-[14px] border border-dashed border-[#1f7a5c] bg-[#1f7a5c]/5 px-4 py-2.5 text-left text-[12px] font-semibold text-[#1f7a5c] transition hover:bg-[#1f7a5c]/10"
+                        className="w-full rounded-[14px] border border-dashed border-[#1f7a5c] bg-[#1f7a5c]/10 px-4 py-2.5 text-left text-[12px] font-semibold text-[#1f7a5c] transition hover:bg-[#1f7a5c]/15"
                       >
                         + Upgrade to Complete 4-Kit Bundle (€189 + €60 deposit)
                       </button>
                     )}
                   </div>
 
-                  {/* Optional Add-ons */}
                   <div className="space-y-2">
                     <div className="text-[12px] font-semibold text-[#141412]">
                       Optional Semester Add-ons
@@ -1083,7 +1006,7 @@ export default function Storefront() {
                           onClick={() => toggleAddon(addon.slug)}
                           className={`flex w-full items-center justify-between rounded-[14px] border px-3.5 py-2.5 text-left text-[12px] transition ${
                             active
-                              ? "border-[#1f7a5c] bg-[#1f7a5c]/8"
+                              ? "border-[#1f7a5c] bg-[#1f7a5c]/10"
                               : "border-[#e5e5e1] hover:border-[#d3d4cd]"
                           }`}
                         >
@@ -1103,7 +1026,6 @@ export default function Storefront() {
                     })}
                   </div>
 
-                  {/* Delivery / Campus Hub Selector */}
                   <div className="rounded-[18px] bg-[#f5f5f3] p-4">
                     <div className="grid grid-cols-2 gap-1.5 rounded-full bg-white p-1 text-[12px]">
                       <button
@@ -1216,7 +1138,6 @@ export default function Storefront() {
               )}
             </div>
 
-            {/* Footer Totals */}
             {selected.length > 0 && (
               <div className="border-t border-[#e5e5e1] pt-4 text-[12.5px]">
                 {cart.isCompleteBundle && (
@@ -1266,7 +1187,7 @@ export default function Storefront() {
       {/* 11. STUDENT SUPPORT MODAL */}
       {supportOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#141412]/45 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#141412]/45 p-4 backdrop-blur-sm"
           onClick={(e) => {
             if (e.target === e.currentTarget) setSupportOpen(false);
           }}
