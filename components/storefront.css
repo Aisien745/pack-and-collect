@@ -191,12 +191,16 @@
     flex-shrink: 0;
   }
   
-  .brand-wordmark {
-    font-size: 19px;
-    line-height: 22px;
-    font-weight: 700;
-    letter-spacing: -0.4px;
-    color: var(--ink-primary);
+  .brand-logo-pill {
+    background-color: var(--ink-primary);
+    padding: 6px 12px;
+    border-radius: 10px;
+  }
+  
+  .brand-logo-img {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
   }
   
   .nav-links {
@@ -1028,6 +1032,20 @@
     align-items: start;
   }
   
+  .faq-logo-pill {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--ink-primary);
+    padding: 10px 16px;
+    border-radius: 14px;
+  }
+  
+  .faq-logo-img {
+    height: 52px;
+    width: auto;
+    object-fit: contain;
+  }
+  
   .faq-heading {
     margin: 28px 0 0;
     font-size: 36px;
@@ -1171,11 +1189,15 @@
   .footer-brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    font-size: 20px;
-    line-height: 26px;
-    font-weight: 600;
-    color: var(--ink-primary);
+    background-color: var(--ink-primary);
+    padding: 8px 14px;
+    border-radius: 12px;
+  }
+  
+  .footer-logo-img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
   }
   
   .footer-tagline {

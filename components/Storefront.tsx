@@ -187,9 +187,12 @@ export default function Storefront() {
       {/* Navigation */}
       <header className="site-header">
         <nav className="nav-inner" aria-label="Primary">
-          <a href="#" className="brand" aria-label="Pack & Collect home">
-            <PackCollectLogo width={26} height={26} />
-            <span className="brand-wordmark">Pack &amp; Collect</span>
+        <a href="#" className="brand brand-logo-pill" aria-label="Pack & Collect home">
+            <img
+              src="/logo.png"
+              alt="Pack & Collect"
+              className="brand-logo-img"
+            />
           </a>
 
           <ul className="nav-links">
@@ -768,9 +771,15 @@ export default function Storefront() {
         {/* Section 5: FAQ */}
         <section className="faq-section" id="faqs">
           <div className="container">
-            <div className="faq-card">
+          <div className="faq-card">
               <div>
-                <PackCollectLogo width={68} height={68} />
+                <div className="faq-logo-pill">
+                  <img
+                    src="/logo.png"
+                    alt="Pack & Collect"
+                    className="faq-logo-img"
+                  />
+                </div>
                 <h2 className="faq-heading">Frequently Asked Questions</h2>
                 <div className="faq-actions">
                   <a href="#pricing" className="btn btn-dark">
@@ -876,9 +885,12 @@ export default function Storefront() {
             <footer className="footer-wrap">
               <div className="footer-card">
                 <div>
-                  <a href="#" className="footer-brand">
-                    <PackCollectLogo width={26} height={26} />
-                    <span>Pack &amp; Collect</span>
+                <a href="#" className="footer-brand">
+                    <img
+                      src="/logo.png"
+                      alt="Pack & Collect"
+                      className="footer-logo-img"
+                    />
                   </a>
                   <p className="footer-tagline">
                     Circular student essentials for Brussels.
