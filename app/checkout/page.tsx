@@ -320,7 +320,7 @@ function CheckoutContent() {
 
             <div className="co-note-banner">
               {method === "doorstep"
-                ? "Bpost cargo-bike courier hands over your padded bag at the entrance and takes the rigid transport crate back."
+                ? "Our local van team (or the bpost parcel service) hands over your kit at the entrance and collects the crate at the end of the semester."
                 : `Pick up your sanitized starter bag free of charge at ${hub?.name} (${hub?.hours}).`}
             </div>
 
@@ -371,7 +371,7 @@ function CheckoutContent() {
             <div className="co-slot-box">
               <div className="co-slot-mode">
                 {method === "doorstep"
-                  ? `Bpost Doorstep Delivery (${postcode})`
+                  ? `Doorstep Delivery (${postcode})`
                   : hub?.name}
               </div>
               <div className="co-slot-zone">

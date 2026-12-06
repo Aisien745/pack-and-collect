@@ -95,7 +95,7 @@ const FAQ_ITEMS = [
   {
     question: "Which payment methods do you accept?",
     answer:
-      "We accept Bancontact, Visa, Mastercard, Apple Pay, Google Pay, and SEPA instant bank transfers at checkout. Orders of €50 or more—and all Campus Hub pickups—qualify for €0 delivery and end-of-semester collection.",
+      "We accept Bancontact, Visa, Mastercard, Apple Pay, Google Pay, and SEPA instant bank transfers at checkout. Delivery and end-of-semester collection are included in every order, and you can pay in full or in two 50/50 instalments.",
   },
   {
     question: "How are items cleaned between rentals?",
@@ -461,8 +461,8 @@ export default function Storefront() {
             <div className="pricing-header">
               <h2 className="section-heading">Semester Rental Packages</h2>
               <p className="pricing-sub">
-                All kits include professional hygiene, free delivery over €50,
-                and end-of-semester collection.
+                All kits include professional hygiene, free delivery and
+                end-of-semester collection.
               </p>
             </div>
 
@@ -584,9 +584,7 @@ export default function Storefront() {
   <span className="selection-bar-perk">
     {cart.isCompleteBundle
       ? "Complete Bundle savings unlocked (-€26)"
-      : cart.deliveryFee === 0
-      ? "Free Brussels delivery unlocked"
-      : `Add ${4 - selected.length} more for €189 Complete Bundle`}
+      : `Add ${4 - selected.length} more for the €189 Complete Bundle (-€26)`}
   </span>
 </div>
 <div className="selection-bar-names">
@@ -638,7 +636,7 @@ export default function Storefront() {
               <div className="bundle-content">
                 <div>
                   <span className="bundle-pill">
-                    Save €26 on rental + €35 lower deposit
+                    Save €26 vs. renting the four kits separately
                   </span>
                   <h2 className="bundle-title">Complete 4-Kit Student Bundle</h2>
                   <p className="bundle-copy">
@@ -669,7 +667,7 @@ export default function Storefront() {
                     <span className="kit-unit">/ semester</span>
                   </div>
                   <p className="bundle-price-note">
-                    + <strong>€60</strong> capped refundable deposit (vs. €95)
+                    + <strong>€95</strong> refundable deposit
                   </p>
                   <div className="bundle-price-perks">
                     ✓ Free doorstep delivery &amp; pickup included
@@ -1016,7 +1014,7 @@ export default function Storefront() {
                       className="drawer-upgrade-btn"
                       onClick={selectCompleteBundle}
                     >
-                      + Upgrade to Complete 4-Kit Bundle (€189 + €60 deposit)
+                      + Upgrade to Complete 4-Kit Bundle (€189 + €95 deposit)
                     </button>
                   )}
 

@@ -167,7 +167,8 @@ export interface CartSummary {
 }
 
 const COMPLETE_BUNDLE_PRICE_EUR = 189;
-const COMPLETE_BUNDLE_DEPOSIT_EUR = 60;
+// Same as the sum of the four kit deposits (35 + 30 + 15 + 15), as in the financial plan
+const COMPLETE_BUNDLE_DEPOSIT_EUR = 95;
 
 export function calculateCart(
   selectedSlugs: PackageSlug[],
@@ -197,7 +198,7 @@ export function calculateCart(
     ? basePackageSubtotal - COMPLETE_BUNDLE_PRICE_EUR
     : 0;
 
-  // Complete 4-kit bundle caps refundable deposit at €60 (saving €35 vs. €95 individual)
+  // Complete 4-kit bundle deposit is €95 (no discount, matches the financial plan)
   const rawDeposit =
     selected.reduce((sum, p) => sum + p.depositEur, 0) +
     addons.reduce((sum, a) => sum + a.depositEur, 0);
@@ -205,12 +206,10 @@ export function calculateCart(
   const depositSavings = rawDeposit - depositTotal;
 
   const merchandiseTotal = basePackageSubtotal - bundleDiscount + addonsSubtotal;
-  const deliveryFee =
-    deliveryMethod === "campus_hub" ||
-    merchandiseTotal >= 50 ||
-    merchandiseTotal === 0
-      ? 0
-      : 8;
+  // Delivery and end-of-semester collection are included in the rental price
+  // (financial plan: no separate delivery revenue), so the fee is always 0.
+  void deliveryMethod;
+  const deliveryFee = 0;
 
   const totalDueToday = merchandiseTotal + deliveryFee + depositTotal;
 
