@@ -42,7 +42,7 @@
     max-width: 100%;
   }
   
-  .pc-page a {
+  :where(.pc-page a) {
     color: inherit;
     text-decoration: none;
   }
@@ -108,23 +108,28 @@
     cursor: not-allowed;
   }
   
+  .pc-page .btn-dark,
   .btn-dark {
     background-color: var(--ink-primary);
     color: #ffffff;
   }
   
+  .pc-page .btn-dark:hover:not(:disabled),
   .btn-dark:hover:not(:disabled) {
     background-color: var(--green-deep);
+    color: #ffffff;
   }
   
-  .btn-outline {
-    background-color: transparent;
-    color: var(--ink-primary);
-    border-color: var(--ink-primary);
+  .pc-page .btn-white,
+  .btn-white {
+    background-color: #ffffff;
+    color: var(--green-deep);
   }
   
-  .btn-outline:hover {
+  .pc-page .btn-white:hover,
+  .btn-white:hover {
     background-color: var(--bg-warm);
+    color: var(--green-deep);
   }
   
   .btn-outline-muted {

@@ -14,7 +14,15 @@ import {
   TIME_WINDOWS,
   findZoneByPostcode,
 } from "../lib/zones";
-import { PackCollectLogo } from "./BrandIllustrations";
+import {
+  BenefitCircularIllustration,
+  BenefitDeliveryIllustration,
+  PackCollectLogo,
+  StepLivingIllustration,
+  StepOnlineIllustration,
+  StepReturnIllustration,
+  StepVanIllustration,
+} from "./BrandIllustrations";
 import "./storefront.css";
 
 const KIT_DISPLAY_ORDER: PackageSlug[] = [
@@ -367,13 +375,7 @@ export default function Storefront() {
               </article>
 
               <article className="benefit-card">
-                <img
-                  className="benefit-illus"
-                  src="https://tryjuice.ai/api/photos/1447dc7f-ed3f-40b2-b6ca-bc2df9cabd48/2.jpg"
-                  alt="Editorial illustration of a student carrying stacked delivery boxes"
-                  width={126}
-                  height={108}
-                />
+                <BenefitDeliveryIllustration />
                 <h3 className="benefit-title">Doorstep Delivery &amp; Pickup</h3>
                 <p className="benefit-copy">
                   Delivered to your accommodation on arrival—or free at ULB,
@@ -382,13 +384,7 @@ export default function Storefront() {
               </article>
 
               <article className="benefit-card">
-                <img
-                  className="benefit-illus"
-                  src="https://tryjuice.ai/api/photos/1447dc7f-ed3f-40b2-b6ca-bc2df9cabd48/3.jpg"
-                  alt="Editorial illustration of green recycling arrows around a reusable parcel"
-                  width={126}
-                  height={108}
-                />
+                <BenefitCircularIllustration />
                 <h3 className="benefit-title">100% Circular &amp; Zero Waste</h3>
                 <p className="benefit-copy">
                   Professionally sanitized and reused across semesters,
