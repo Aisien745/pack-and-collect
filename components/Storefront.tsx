@@ -416,13 +416,7 @@ export default function Storefront() {
                   Select individual semester packages (4–6 months) or the
                   Complete Bundle before arriving.
                 </p>
-                <img
-                  className="step-illus"
-                  src="https://tryjuice.ai/api/photos/1447dc7f-ed3f-40b2-b6ca-bc2df9cabd48/4.jpg"
-                  alt="Hand holding a phone showing online booking"
-                  width={230}
-                  height={150}
-                />
+                <StepOnlineIllustration />
               </article>
 
               <article className="step-item">
@@ -432,13 +426,7 @@ export default function Storefront() {
                   Pick your delivery slot in Brussels by postcode or choose a
                   free Campus Hub pickup.
                 </p>
-                <img
-                  className="step-illus"
-                  src="https://tryjuice.ai/api/photos/1447dc7f-ed3f-40b2-b6ca-bc2df9cabd48/5.jpg"
-                  alt="Delivery van with green parcel emblem"
-                  width={230}
-                  height={150}
-                />
+                <StepVanIllustration />
               </article>
 
               <article className="step-item">
@@ -448,13 +436,7 @@ export default function Storefront() {
                   Use clean, ready-to-go cookware, bedding, and essentials all
                   semester.
                 </p>
-                <img
-                  className="step-illus"
-                  src="https://tryjuice.ai/api/photos/1447dc7f-ed3f-40b2-b6ca-bc2df9cabd48/6.jpg"
-                  alt="Smiling student arranging bedding and kitchen goods"
-                  width={230}
-                  height={150}
-                />
+                <StepLivingIllustration />
               </article>
 
               <article className="step-item">
@@ -464,13 +446,7 @@ export default function Storefront() {
                   Book pickup before departure and get your refundable deposit
                   back after inspection.
                 </p>
-                <img
-                  className="step-illus"
-                  src="https://tryjuice.ai/api/photos/1447dc7f-ed3f-40b2-b6ca-bc2df9cabd48/7.jpg"
-                  alt="Hands exchanging a parcel beside a green euro-coin badge"
-                  width={230}
-                  height={150}
-                />
+                <StepReturnIllustration />
               </article>
             </div>
           </div>
@@ -519,21 +495,22 @@ export default function Storefront() {
                     <h3 className="kit-name">
                       {pkg.name.replace(" Package", " Kit")}
                     </h3>
-
-                    <div className="kit-price-row">
-                      <span className="kit-price">€{pkg.rentalPriceEur}</span>
-                      <span className="kit-unit">per semester</span>
-                    </div>
-
-                    {pkg.consumablePriceEur > 0 && (
-                      <div className="kit-consumables">
-                        + €{pkg.consumablePriceEur} new consumables
+                    <div className="kit-pricing-meta">
+                      <div className="kit-price-row">
+                        <span className="kit-price">€{pkg.rentalPriceEur}</span>
+                        <span className="kit-unit">per semester</span>
                       </div>
-                    )}
 
-                    <p className="kit-deposit">
-                      + <strong>€{pkg.depositEur}</strong> refundable deposit
-                    </p>
+                      {pkg.consumablePriceEur > 0 && (
+                        <div className="kit-consumables">
+                          + €{pkg.consumablePriceEur} new consumables
+                        </div>
+                      )}
+
+                      <p className="kit-deposit">
+                        + <strong>€{pkg.depositEur}</strong> refundable deposit
+                      </p>
+                    </div>
 
                     <button
                       type="button"
@@ -588,13 +565,67 @@ export default function Storefront() {
                           </div>
                         )}
                       </>
-                    )}
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
+)}
+</article>
+);
+})}
+</div>
+
+{selected.length > 0 && (
+<div className="selection-bar" role="region" aria-label="Selected starter kit summary">
+<div className="selection-bar-info">
+<div className="selection-bar-top">
+  <span className="selection-bar-badge">
+    {selected.length} of 4 kits selected
+  </span>
+  <span className="selection-bar-perk">
+    {cart.isCompleteBundle
+      ? "Complete Bundle savings unlocked (-€26)"
+      : cart.deliveryFee === 0
+      ? "Free Brussels delivery unlocked"
+      : `Add ${4 - selected.length} more for €189 Complete Bundle`}
+  </span>
+</div>
+<div className="selection-bar-names">
+  {orderedPackages
+    .filter((p) => selected.includes(p.slug))
+    .map((p) => p.name.replace(" Package", " Kit"))
+    .join(" + ")}
+</div>
+</div>
+
+<div className="selection-bar-right">
+<div className="selection-bar-total">
+  <span className="selection-bar-amount">
+    €{cart.totalDueToday.toFixed(2)}
+  </span>
+  <span className="selection-bar-sub">
+    incl. €{cart.depositTotal.toFixed(2)} refundable deposit
+  </span>
+</div>
+
+<div className="selection-bar-actions">
+  <button
+    type="button"
+    className="btn btn-outline"
+    onClick={() => setCartOpen(true)}
+  >
+    Delivery &amp; Add-Ons
+  </button>
+  <button
+    type="button"
+    className="btn btn-dark"
+    onClick={handleCheckout}
+  >
+    Checkout
+    <ArrowRightIcon />
+  </button>
+</div>
+</div>
+</div>
+)}
+</div>
+</section>
 
         {/* Complete Bundle Banner */}
         <section className="bundle-section" id="bundle">

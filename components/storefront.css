@@ -1569,10 +1569,103 @@
     }
   
     .closing-photo-frame {
-      height: 340px;
+        height: 340px;
+      }
+    
+      .footer-card {
+        padding: 36px 24px 28px;
+      }
     }
   
-    .footer-card {
-      padding: 36px 24px 28px;
+    /* Equalize pricing metadata height so all 4 kit buttons align horizontally */
+    .kit-pricing-meta {
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
     }
-  }
+  
+    /* Inline Live Kit Selection Bar */
+    .selection-bar {
+      margin-top: 24px;
+      padding: 20px 26px;
+      border-radius: 22px;
+      background-color: #ffffff;
+      border: 1.5px solid var(--green-primary);
+      box-shadow: 0 10px 30px rgba(20, 20, 18, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+  
+    .selection-bar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+  
+    .selection-bar-badge {
+      padding: 4px 11px;
+      border-radius: 9999px;
+      background-color: #bfe6c8;
+      color: var(--green-deep);
+      font-size: 12px;
+      font-weight: 700;
+    }
+  
+    .selection-bar-perk {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--green-primary);
+    }
+  
+    .selection-bar-names {
+      margin-top: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+  
+    .selection-bar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+  
+    .selection-bar-total {
+      text-align: right;
+    }
+  
+    .selection-bar-amount {
+      display: block;
+      font-size: 22px;
+      line-height: 26px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+  
+    .selection-bar-sub {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+  
+    .selection-bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  
+    @media (max-width: 768px) {
+      .kit-pricing-meta {
+        min-height: auto;
+      }
+  
+      .selection-bar-total {
+        text-align: left;
+      }
+    }
