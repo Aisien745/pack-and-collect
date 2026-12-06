@@ -1,16 +1,21 @@
-@import "tailwindcss";
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-:root {
-  --background: #ffffff;
-  --foreground: #141412;
+html {
+  scroll-behavior: smooth;
   color-scheme: light;
 }
 
 html,
 body {
-  background-color: #ffffff !important;
-  color: #141412 !important;
   margin: 0;
   padding: 0;
+  background-color: #ffffff;
+  color: #141412;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
