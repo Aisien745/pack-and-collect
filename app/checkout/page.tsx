@@ -320,7 +320,7 @@ function CheckoutContent() {
 
             <div className="co-note-banner">
               {method === "doorstep"
-                ? "Our local van team (or the bpost parcel service) hands over your kit at the entrance and collects the crate at the end of the semester."
+                ? "Our team delivers your reusable boxes to your door (own vehicle, with bpost at peak periods) and collects them from your accommodation at the end of your stay."
                 : `Pick up your sanitized starter bag free of charge at ${hub?.name} (${hub?.hours}).`}
             </div>
 
@@ -440,7 +440,7 @@ function CheckoutContent() {
 
             <div className="co-deposit-note">
               Your €{cart.depositTotal.toFixed(2)} deposit is automatically
-              refunded within 48 hours of end-of-semester QR bag inspection.
+              refunded after we inspect the returned items at the end of your rental.
             </div>
           </aside>
         </div>

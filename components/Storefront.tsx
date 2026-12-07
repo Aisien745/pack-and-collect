@@ -75,32 +75,32 @@ const FAQ_ITEMS = [
   {
     question: "What is included in a rental kit?",
     answer:
-      "Each kit covers a complete room setup: Bedroom includes duvet, pillow, 2 fitted sheets, duvet cover, pillowcases, waterproof mattress protector, LED table lamp, laundry basket, and hangers. Kitchen includes 40+ cookware, tableware, cutlery, knives, and storage items. Bathroom includes 4 towels, bath mat, dispenser set, toilet brush, and bin. Cleaning includes mop, broom, dustpan, bucket, bin, microfiber cloths, plus brand-new sealed cleaning liquids and bin bags you keep.",
+      "Each kit covers a complete room setup: Bedroom includes duvet, pillow, 2 fitted sheets, duvet cover, pillowcases, waterproof mattress protector, LED table lamp, laundry basket, and hangers. Kitchen includes 40+ cookware, tableware, cutlery, knives, and storage items, plus tea towels and an oven glove. Bathroom includes 4 towels, bath mat, dispenser set, toilet brush, and bin, with an optional shower curtain. Cleaning includes mop, broom, dustpan, bucket, bin, microfiber cloths, plus brand-new sealed cleaning liquids and bin bags you keep.",
   },
   {
     question: "How does delivery and pickup work?",
     answer:
-      "We deliver directly to your Brussels kot, flat, or student residence on your zone's scheduled delivery day (or free anytime at our VUB Etterbeek, ULB Solbosch, and EPHEC Woluwe Campus Hubs). Before you leave Brussels at the end of your semester, book a 2-hour pickup window and we collect your packed crate from your door.",
+      "We deliver directly to your Brussels kot, flat, or student residence in the delivery slot you choose. We use our own vehicle, with bpost helping at peak periods. Seven days before your rental ends, we email you the return instructions. You pack the reusable items in their original boxes and we collect them from your accommodation at the pickup slot you booked. The appointment can be changed subject to availability.",
   },
   {
     question: "What happens if an item is damaged?",
     answer:
-      "Normal semester wear and tear is completely covered. If a specific item is lost or broken beyond reuse, we only deduct the transparent replacement cost of that single item from your refundable security deposit rather than holding the full deposit.",
+      "Normal wear and tear is covered. After collection we inspect the items against your inventory. If an item is missing or abnormally damaged, we deduct its replacement cost from your refundable deposit and explain every deduction in line with the rental agreement.",
   },
   {
     question: "Can I extend my rental beyond one semester?",
     answer:
-      "Yes. If you are staying in Brussels for the full academic year or extending your internship, notify us at least 14 days before your scheduled pickup date to roll your kit over to the next semester at a discounted continuation rate.",
+      "Our prices cover one semester (4 to 6 months). If you are staying longer, contact us before your scheduled pickup date and we will confirm whether your kit can be extended, subject to availability and the rental agreement.",
   },
   {
     question: "Which payment methods do you accept?",
     answer:
-      "We accept Bancontact, Visa, Mastercard, Apple Pay, Google Pay, and SEPA instant bank transfers at checkout. Delivery and end-of-semester collection are included in every order, and you can pay in full or in two 50/50 instalments.",
+      "You can pay online at checkout in one upfront payment (100% when booking) or in two instalments (50% when booking and 50% on delivery). Delivery and end-of-semester collection are always included in the price.",
   },
   {
     question: "How are items cleaned between rentals?",
     answer:
-      "All duvets, pillows, sheets, and towels are industrially laundered at 60°C+ with hypoallergenic, EU Ecolabel-certified detergents. Hard kitchen, bathroom, and cleaning equipment undergoes high-temperature sanitization and a multi-point QR quality inspection before sealing.",
+      "All duvets, pillows, sheets, and towels are industrially laundered at 60°C+ with eco-certified detergents. Hard kitchen, bathroom, and cleaning equipment undergoes high-temperature sanitization and a multi-point QR quality inspection before sealing.",
   },
 ];
 
@@ -381,8 +381,8 @@ export default function Storefront() {
                 <BenefitDeliveryIllustration />
                 <h3 className="benefit-title">Doorstep Delivery &amp; Pickup</h3>
                 <p className="benefit-copy">
-                  Delivered to your accommodation on arrival—or free at ULB,
-                  VUB, and EPHEC hubs—and collected at checkout.
+                  Delivered to your accommodation in the slot you choose and
+                  collected from your door at the end of your stay.
                 </p>
               </article>
 
@@ -426,8 +426,8 @@ export default function Storefront() {
                 <span className="step-disc step-disc-02">02</span>
                 <h3 className="step-title">Delivered to Your Door</h3>
                 <p className="step-copy">
-                  Pick your delivery slot in Brussels by postcode or choose a
-                  free Campus Hub pickup.
+                  Pick your delivery slot in Brussels by postcode. Delivery
+                  and collection are included.
                 </p>
                 <StepVanIllustration />
               </article>
@@ -584,7 +584,7 @@ export default function Storefront() {
   <span className="selection-bar-perk">
     {cart.isCompleteBundle
       ? "Complete Bundle savings unlocked (-€26)"
-      : `Add ${4 - selected.length} more for the €189 Complete Bundle (-€26)`}
+      : `Free delivery included · add ${4 - selected.length} more for the €189 Complete Bundle`}
   </span>
 </div>
 <div className="selection-bar-names">
@@ -636,7 +636,7 @@ export default function Storefront() {
               <div className="bundle-content">
                 <div>
                   <span className="bundle-pill">
-                    Save €26 vs. renting the four kits separately
+                    Save €26 vs. renting the kits separately
                   </span>
                   <h2 className="bundle-title">Complete 4-Kit Student Bundle</h2>
                   <p className="bundle-copy">
@@ -667,7 +667,7 @@ export default function Storefront() {
                     <span className="kit-unit">/ semester</span>
                   </div>
                   <p className="bundle-price-note">
-                    + <strong>€95</strong> refundable deposit
+                    + <strong>€95</strong> refundable deposit, returned after inspection
                   </p>
                   <div className="bundle-price-perks">
                     ✓ Free doorstep delivery &amp; pickup included
@@ -723,7 +723,7 @@ export default function Storefront() {
                     <h3 className="circular-row-title">Doorstep Logistics</h3>
                     <p className="circular-row-copy">
                       Scheduled arrivals and end-of-lease collection across
-                      Brussels residences or free Campus Hubs.
+                      Brussels residences and private accommodation.
                     </p>
                   </div>
                 </div>
@@ -756,8 +756,8 @@ export default function Storefront() {
                   <div>
                     <h3 className="circular-row-title">Secure Deposits</h3>
                     <p className="circular-row-copy">
-                      Transparent refundable protection returned within 48 hours
-                      of QR crate inspection.
+                      Transparent refundable deposit returned after we inspect
+                      the items against your inventory.
                     </p>
                   </div>
                 </div>
@@ -1057,15 +1057,6 @@ export default function Storefront() {
                         }`}
                       >
                         Doorstep Delivery
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setDeliveryMethod("campus_hub")}
-                        className={`method-tab ${
-                          deliveryMethod === "campus_hub" ? "is-active" : ""
-                        }`}
-                      >
-                        Campus Hub
                       </button>
                     </div>
 

@@ -58,6 +58,7 @@ export const PACKAGES: StarterPackage[] = [
       "1x Spatula, 1x wooden spoon, 1x ladle & 1x colander",
       "1x Mixing bowl & 3x food storage containers",
       "1x Can opener & 1x bottle opener / corkscrew",
+      "Tea towels & 1x oven glove",
     ],
   },
   {
@@ -142,16 +143,6 @@ export const OPTIONAL_ADDONS: PackageAddon[] = [
     isConsumable: false,
     recommendedWith: "bathroom",
   },
-  {
-    slug: "dishwasher_tabs",
-    name: "Dishwasher Tablets (40-pack)",
-    description: "One semester supply of all-in-one dishwasher tablets.",
-    priceEur: 4,
-    depositEur: 0,
-    purchaseCostEur: 2.34,
-    isConsumable: true,
-    recommendedWith: "kitchen",
-  },
 ];
 
 export interface CartSummary {
@@ -167,8 +158,6 @@ export interface CartSummary {
 }
 
 const COMPLETE_BUNDLE_PRICE_EUR = 189;
-// Same as the sum of the four kit deposits (35 + 30 + 15 + 15), as in the financial plan
-const COMPLETE_BUNDLE_DEPOSIT_EUR = 95;
 
 export function calculateCart(
   selectedSlugs: PackageSlug[],
@@ -192,23 +181,21 @@ export function calculateCart(
   );
   const addonsSubtotal = addons.reduce((sum, a) => sum + a.priceEur, 0);
 
+  // Delivery and end-of-semester collection are included in the price (financial plan)
   // Complete 4-kit bundle discounts €215 (€207 rental + €8 consumables) down to €189
   const basePackageSubtotal = rentalSubtotal + consumableSubtotal;
   const bundleDiscount = isCompleteBundle
     ? basePackageSubtotal - COMPLETE_BUNDLE_PRICE_EUR
     : 0;
 
-  // Complete 4-kit bundle deposit is €95 (no discount, matches the financial plan)
+  // Deposit = sum of the kit deposits (€95 for the Complete Bundle), as in the financial plan
   const rawDeposit =
     selected.reduce((sum, p) => sum + p.depositEur, 0) +
     addons.reduce((sum, a) => sum + a.depositEur, 0);
-  const depositTotal = isCompleteBundle ? COMPLETE_BUNDLE_DEPOSIT_EUR : rawDeposit;
-  const depositSavings = rawDeposit - depositTotal;
+  const depositTotal = rawDeposit;
+  const depositSavings = 0;
 
   const merchandiseTotal = basePackageSubtotal - bundleDiscount + addonsSubtotal;
-  // Delivery and end-of-semester collection are included in the rental price
-  // (financial plan: no separate delivery revenue), so the fee is always 0.
-  void deliveryMethod;
   const deliveryFee = 0;
 
   const totalDueToday = merchandiseTotal + deliveryFee + depositTotal;
